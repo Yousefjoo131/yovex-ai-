@@ -1,0 +1,76 @@
+# ══════════════════════════════════════════════════════════════════
+#  YOVEX AI — requirements.txt  v2.0
+#  Verified for Hugging Face Spaces (Python 3.10 / Zero-GPU / Free CPU)
+#  Conceived & Designed by SEFOOKAA
+#
+#  INSTALL ORDER:
+#    pip install -r requirements.txt
+#
+#  SYSTEM PACKAGES (add to packages.txt):
+#    ffmpeg  libsndfile1  libasound2-dev
+# ══════════════════════════════════════════════════════════════════
+
+# ── Core UI Framework ──────────────────────────────────────────────
+gradio>=4.36.0,<5.0.0            # Gradio 4.x — stable HF Spaces API
+
+# ── Deep Learning Runtime ─────────────────────────────────────────
+torch>=2.1.0                     # Core tensor + autograd engine
+torchaudio>=2.1.0                # Audio I/O, resample, transforms
+torchvision>=0.16.0              # Shared torch ecosystem dependency
+
+# ── HuBERT Content Encoder ────────────────────────────────────────
+fairseq>=0.12.2                  # HuBERT model loading via fairseq
+
+# ── Vocal Isolation (UVR-style) ───────────────────────────────────
+demucs>=4.0.0                    # htdemucs_ft 4-stem separator
+julius>=0.2.7                    # Real-time DSP (demucs runtime dep)
+omegaconf>=2.3.0                 # Config system (demucs dep)
+hydra-core>=1.3.0                # Hydra config system (demucs dep)
+einops>=0.7.0                    # Tensor ops (demucs dep)
+encodec>=0.1.1                   # Neural audio codec (demucs dep)
+
+# ── Audio Processing ──────────────────────────────────────────────
+librosa>=0.10.1                  # Mel spectrograms, pitch-shift, load
+soundfile>=0.12.1                # Low-level WAV/FLAC read + write
+audioread>=3.0.0                 # Fallback audio backend for librosa
+resampy>=0.4.2                   # High-quality polyphase resampler
+pydub>=0.25.1                    # Format conversion utility
+ffmpeg-python>=0.2.0             # Python bindings for FFmpeg CLI
+
+# ── Noise Removal ─────────────────────────────────────────────────
+noisereduce>=3.0.0               # Spectral subtraction noise gate
+
+# ── Loudness Normalisation ────────────────────────────────────────
+pyloudnorm>=0.1.1                # ITU-R BS.1770-4 loudness (LUFS)
+
+# ── Pitch / F0 Estimation ─────────────────────────────────────────
+pyworld>=0.3.4                   # WORLD vocoder — Harvest + StoneMask
+praat-parselmouth>=0.4.3         # Praat bindings (optional F0 backup)
+
+# ── Retrieval / FAISS ─────────────────────────────────────────────
+faiss-cpu>=1.7.4                 # FAISS vector search (CPU)
+# faiss-gpu>=1.7.4               # Uncomment for dedicated GPU Spaces
+
+# ── Signal Processing ─────────────────────────────────────────────
+numpy>=1.24.0,<2.0.0             # Numerical arrays (pinned < 2.0)
+scipy>=1.11.0                    # Butterworth filter, signal utils
+scikit-learn>=1.3.0              # Preprocessing utilities
+
+# ── Hugging Face Ecosystem ────────────────────────────────────────
+huggingface-hub>=0.20.0          # Model download + caching
+transformers>=4.38.0             # Transformer backbone utilities
+spaces>=0.19.0                   # HF Zero-GPU @spaces.GPU decorator
+
+# ── Utilities ─────────────────────────────────────────────────────
+tqdm>=4.66.0                     # Progress bars
+rich>=13.7.0                     # Formatted terminal output
+python-dotenv>=1.0.0             # .env variable loading
+
+# ══════════════════════════════════════════════════════════════════
+#  NOTES
+#  1. ffmpeg binary must be in packages.txt (apt-installed)
+#  2. HuBERT weights (~360 MB) download automatically on first run
+#  3. Demucs weights (~700 MB) download automatically on first run
+#  4. All models are cached in ~/.cache/torch and ~/.cache/huggingface
+#  5. On Zero-GPU: models load per-request and are freed immediately
+# ══════════════════════════════════════════════════════════════════

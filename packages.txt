@@ -1,0 +1,30 @@
+# ══════════════════════════════════════════════════════════════════
+#  YOVEX AI — packages.txt
+#  System-level apt packages installed BEFORE pip requirements
+#  Required by: librosa, soundfile, ffmpeg-python, pydub, demucs
+# ══════════════════════════════════════════════════════════════════
+
+# Audio codec & FFmpeg binary (required by librosa, pydub, demucs)
+ffmpeg
+
+# libsndfile — C library for soundfile / librosa WAV backend
+libsndfile1
+libsndfile1-dev
+
+# ALSA sound system headers (required by some audio libs on Linux)
+libasound2-dev
+
+# FLAC codec support
+libflac-dev
+
+# OGG/Vorbis support
+libvorbis-dev
+libvorbisfile3
+
+# MP3 support (lame encoder)
+libmp3lame-dev
+
+# Build tools (needed to compile pyworld C extensions)
+gcc
+g++
+make
